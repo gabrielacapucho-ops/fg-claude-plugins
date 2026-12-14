@@ -1,0 +1,8 @@
+{
+  "name": "repasse-cliente-fg",
+  "description": "Repasse de Valores a Cliente (Furtado Guerini) — identificação do lançamento no Nibo, cálculo de honorários/sucumbência, geração do Comunicado de Repasse em PDF e anexo/salvamento.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Furtado Guerini Advocacia"
+  }
+}
