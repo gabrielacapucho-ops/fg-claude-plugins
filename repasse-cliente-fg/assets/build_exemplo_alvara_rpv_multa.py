@@ -27,16 +27,16 @@ TEMPLATE = t.TEMPLATE.replace(
 assert TEMPLATE != t.TEMPLATE  # sanity check — se vier igual, o .replace() não bateu em nada
 
 campos_processo = "\n          ".join([
-    t.field("Processo nº", "1016102-47.2025.8.26.0053"),
+    t.field("Processo nº", "0000000-00.0000.0.00.0000"),  # CNJ real do caso
     t.field("Advogado(a) responsável", "João Furtado Guerini"),
-    t.field("Vara / Tribunal", "4ª Vara do Juizado Especial da Fazenda Pública da Capital"),
-    t.field("Parte Reclamada", "Município de São Paulo"),  # trabalhista: "Reclamada"; cível: "Ré"
+    t.field("Vara / Tribunal", "Vara/Tribunal do caso"),
+    t.field("Parte Reclamada", "Nome da parte contrária"),  # trabalhista: "Reclamada"; cível: "Ré"
 ])
 
 # Seção única: valor total + honorários lado a lado (NUNCA repetir o valor total de novo mais abaixo)
 campos_valores = "\n          ".join([
-    t.field(f"Valor total d{'a' if TIPO != 'Alvará' else 'o'} {TIPO.lower()}", "R$ 32.544,24", money=True),
-    t.field("Honorários advocatícios contratuais (19%)", "R$ 6.183,41", money=True),
+    t.field(f"Valor total d{'a' if TIPO != 'Alvará' else 'o'} {TIPO.lower()}", "R$ 0.000,00", money=True),
+    t.field("Honorários advocatícios contratuais (19%)", "R$ 0.000,00", money=True),
 ])
 
 html = TEMPLATE.format(
@@ -46,9 +46,9 @@ html = TEMPLATE.format(
     campos_processo=campos_processo,
     campos_valores=campos_valores,
     parcela_n=TIPO,            # vai na coluna "Referente a"
-    parcela_valor="R$ 26.360,83",
+    parcela_valor="R$ 0.000,00",
     parcela_data="16/12/2026",
-    pix="Banco 422 - Banco Safra S.A. | Agência 0093 | Conta 113060-3",  # sem PIX: só dados bancários, sem ressalva
+    pix="Banco XXX - Nome do Banco | Agência 0000 | Conta 00000-0",  # sem PIX: só dados bancários, sem ressalva
     f_light=t.b64("Light"),
     f_roman=t.b64("Roman"),
     f_medium=t.b64("Medium"),

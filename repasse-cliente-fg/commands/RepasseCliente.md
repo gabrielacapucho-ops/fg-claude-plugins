@@ -21,7 +21,7 @@ API Nibo: `https://api.nibo.com.br/empresas/v1`, header `ApiToken: $NIBO_API_TOK
 2. `GET /schedules/credit?$filter=stakeholder/id eq {id do customer}` — entrada (dinheiro recebido do processo).
 3. `GET /schedules/debit?$filter=stakeholder/id eq {id do supplier}` — saída (repasse ao cliente). **Atenção**: `GET /schedules/debit/{id}` (busca por id único) sempre retorna 404 — para ler/verificar um agendamento de débito específico (inclusive seus arquivos anexados), usar `GET /schedules/credit/{id}` e `GET /schedules/credit/{id}/files`, mesmo sendo um débito.
 4. Casar o par entrada/saída pelo valor, `description` (nº do processo) e datas. Se nada bater, parar e perguntar — nunca adivinhar.
-5. **Nunca presumir que um caso já está concluído só porque `isPaid: true` e já existem arquivos anexados.** Sempre conferir o **nome** dos arquivos já anexados (`GET /schedules/credit/{id}/files`) — se nenhum seguir o padrão "Comunicado de Repasse - ...", o comunicado ainda não foi feito, mesmo com o lançamento pago. (Caso real: Francyanne Barreto Villaça tinha 3 arquivos de cálculo/comprovante do INSS anexados, nenhum era o comunicado.)
+5. **Nunca presumir que um caso já está concluído só porque `isPaid: true` e já existem arquivos anexados.** Sempre conferir o **nome** dos arquivos já anexados (`GET /schedules/credit/{id}/files`) — se nenhum seguir o padrão "Comunicado de Repasse - ...", o comunicado ainda não foi feito, mesmo com o lançamento pago. (Caso real já ocorrido: um lançamento pago tinha 3 arquivos de cálculo/comprovante do INSS anexados, nenhum era o comunicado.)
 
 ### Quando o débito (saída) ainda não existe
 
@@ -63,7 +63,7 @@ A data do lançamento (`scheduleDate`/`dueDate`/`accrualDate`) é a **data plane
 **Sempre conferir no Datajuri antes de montar o comunicado — nunca copiar de um recibo anterior.** Ver [[feedback-recibo-conferir-pix-datajuri]].
 
 - `consultar_registros`, módulo `PessoaFisica`, campos `pix`, `banco`, `agencia`, `conta`.
-- **Atenção**: filtrar por `cpf` pode retornar os campos vazios mesmo quando estão preenchidos no cadastro (falha silenciosa confirmada em 14/12/2026, caso Rodrigo Villar de Andrade). **Se a busca por CPF vier vazia, refazer buscando por `id`** (obtido via `buscar_processo` ou outra consulta) antes de concluir que o campo não existe.
+- **Atenção**: filtrar por `cpf` pode retornar os campos vazios mesmo quando estão preenchidos no cadastro (falha silenciosa já confirmada em caso real). **Se a busca por CPF vier vazia, refazer buscando por `id`** (obtido via `buscar_processo` ou outra consulta) antes de concluir que o campo não existe.
 - Se não houver chave PIX cadastrada (nem no Datajuri nem no Nibo), usar banco/agência/conta no lugar — **sem nenhuma ressalva ou nota sobre a ausência da chave PIX** no comunicado. Ver [[feedback-repasse-rotulos-honorarios-e-pix-ausente]].
 - Se não houver **nenhum dado bancário em lugar nenhum** (nem PIX, nem banco/agência/conta), **parar e perguntar à Gabriela** antes de criar lançamento ou montar o comunicado — não adivinhar nem deixar o campo genérico.
 

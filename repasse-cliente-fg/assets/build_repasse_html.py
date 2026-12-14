@@ -151,41 +151,7 @@ def field(label, value, money=False):
     cls = "value money" if money else "value"
     return f'<div class="field"><label>{label}</label><div class="{cls}">{value}</div></div>'
 
-campos_processo = "\n          ".join([
-    field("Processo nº", "0000140-70.2026.5.09.0673"),
-    field("Advogado(a) responsável", "João Furtado Guerini"),
-    field("Vara / Tribunal", "6ª Vara do Trabalho de Londrina / TRT da 9ª Região - Paraná"),
-    field("Parte contrária", "Tático Delta II Serviços LTDA"),
-])
-
-campos_valores = "\n          ".join([
-    field("Valor total do acordo", "R$ 10.738,00", money=True),
-    field("Quantidade de parcelas", "Dez parcelas"),
-])
-
-campos_parcela = "\n          ".join([
-    field("Valor da parcela", "R$ 1.534,00", money=True),
-    field("Honorários advocatícios contratuais", "R$ 460,20 (30%)", money=True),
-])
-
-html = TEMPLATE.format(
-    title="Repasse Terezinha Parcela 7",
-    data_doc="Vitória, 02 de dezembro de 2026",
-    cliente="Terezinha Ferreira de Souza",
-    campos_processo=campos_processo,
-    campos_valores=campos_valores,
-    campos_parcela=campos_parcela,
-    parcela_n="7ª",
-    parcela_valor="R$ 1.073,80",
-    parcela_data="02/12/2026",
-    pix="terezinhaferreiradesouza768@gmail.com",
-    f_light=b64("Light"),
-    f_roman=b64("Roman"),
-    f_medium=b64("Medium"),
-    f_bold=b64("Bold"),
-    assinatura=open("signature.b64").read(),
-)
-
-with open("repasse_terezinha.html", "w", encoding="utf-8") as f:
-    f.write(html)
-print("done", len(html))
+# Módulo de biblioteca — importar como `import build_repasse_html as t` e usar
+# t.TEMPLATE / t.field(...) / t.b64(...) a partir de um script build_<cliente>.py
+# (ver build_exemplo_parcela.py e build_exemplo_alvara_rpv_multa.py para o uso completo).
+# Não executar este arquivo diretamente — ele não gera nenhum HTML sozinho.
